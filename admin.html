@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="admin">
+    <div class="main-wrapper">
+        <header>
+            <div class="header-left"><p class="slogan">IDEAS.INNOVATION.IMPACT</p></div>
+            <nav class="header-center">
+                <ul>
+                    <li><a href="home.html">Home</a></li>
+                    <li><a href="blogs.html">Blogs</a></li>
+                </ul>
+            </nav>
+            <div class="header-right">
+                <ul>
+                    <li><a id="open-subscribe" href="#">Subscribe</a></li>
+                    <li><a href="contact.html">Work with me</a></li>
+                </ul>
+            </div>
+            <button class="hamburger" aria-label="Toggle navigation">
+                <span></span><span></span><span></span>
+            </button>
+            <nav class="mobile-nav">
+                <a href="home.html">Home</a>
+                <a href="blogs.html">Blogs</a>
+                <a href="#" class="subscribe-link">Subscribe</a>
+                <a href="contact.html" class="cta">Work with me</a>
+            </nav>
+        </header>
+
+        <div class="admin-page">
+
+            <!-- LOGIN — only thing visible before signing in -->
+            <div class="login-card" id="login-card">
+                <p class="badge">ADMIN</p>
+                <h2>Dashboard</h2>
+                <p>Enter your password to continue</p>
+                <input type="password" id="login-pwd" placeholder="Password">
+                <button class="btn-primary" id="login-btn" style="width:100%;max-width:280px;">Sign In</button>
+                <p class="login-error" id="login-error">Incorrect password. Please try again.</p>
+            </div>
+
+            <!-- DASHBOARD — shown after login -->
+            <div class="dashboard" id="dashboard">
+
+                <div class="dash-topbar">
+                    <div>
+                        <p class="badge">ADMIN</p>
+                        <h1>Dashboard</h1>
+                    </div>
+                    <button class="btn-outline" id="logout-btn">Sign Out</button>
+                </div>
+
+                <div class="tab-bar">
+                    <button class="tab-btn active" id="tab-btn-blogs">✍ Blogs</button>
+                    <button class="tab-btn" id="tab-btn-siteinfo">⚙ Site Info</button>
+                    <button class="tab-btn" id="tab-btn-security">🔒 Security</button>
+                </div>
+
+                <!-- BLOGS TAB -->
+                <div class="tab-panel active" id="panel-blogs">
+                    <div class="dash-card">
+                        <h3>Write a New Post</h3>
+                        <div class="field">
+                            <label>Title *</label>
+                            <input type="text" id="b-title" placeholder="Enter your blog title">
+                        </div>
+                        <div class="two-col">
+                            <div class="field">
+                                <label>Read Time</label>
+                                <input type="text" id="b-readtime" placeholder="e.g. 4 min read">
+                            </div>
+                            <div class="field">
+                                <label>Image filename</label>
+                                <input type="text" id="b-image" placeholder="blog.avif">
+                                <p class="hint">File must be in your website folder</p>
+                            </div>
+                        </div>
+                        <div class="field">
+                            <label>Content *</label>
+                            <textarea id="b-content" rows="10" placeholder="Write your post here...
+
+Blank line = new paragraph
+## My Heading = section heading"></textarea>
+                            <p class="hint">Blank line = new paragraph &nbsp;·&nbsp; ## at line start = heading</p>
+                        </div>
+                        <button class="btn-primary" id="publish-btn">Publish Post</button>
+                        <span class="success-msg" id="b-success">&#10003; Published!</span>
+                    </div>
+                    <div class="dash-card">
+                        <h3>Published Posts</h3>
+                        <div id="posts-list"></div>
+                    </div>
+                </div>
+
+                <!-- SITE INFO TAB -->
+                <div class="tab-panel" id="panel-siteinfo">
+                    <div class="dash-card">
+                        <h3>Homepage Text</h3>
+                        <div class="field">
+                            <label>Main Heading</label>
+                            <input type="text" id="si-heroHeading" placeholder="Hello, I'm Gladstone">
+                        </div>
+                        <div class="field">
+                            <label>Subtitle</label>
+                            <input type="text" id="si-heroSubtitle" placeholder="I use research and data...">
+                        </div>
+                        <div class="three-col">
+                            <div class="field"><label>Expertise 1</label><input type="text" id="si-exp1" placeholder="Program Design and Evaluation"></div>
+                            <div class="field"><label>Expertise 2</label><input type="text" id="si-exp2" placeholder="Strategic Planning"></div>
+                            <div class="field"><label>Expertise 3</label><input type="text" id="si-exp3" placeholder="Applied Research"></div>
+                        </div>
+                    </div>
+                    <div class="dash-card">
+                        <h3>Contact Details</h3>
+                        <div class="two-col">
+                            <div class="field"><label>Email Address</label><input type="email" id="si-email" placeholder="your@email.com"></div>
+                            <div class="field"><label>Phone Number</label><input type="tel" id="si-phone" placeholder="+1 555 555 5555"></div>
+                        </div>
+                    </div>
+                    <div class="dash-card">
+                        <h3>Social Media Links</h3>
+                        <div class="two-col">
+                            <div class="field"><label>LinkedIn URL</label><input type="url" id="si-linkedin" placeholder="https://linkedin.com/in/..."></div>
+                            <div class="field"><label>Facebook URL</label><input type="url" id="si-facebook" placeholder="https://facebook.com/..."></div>
+                            <div class="field"><label>Twitter / X URL</label><input type="url" id="si-twitter" placeholder="https://twitter.com/..."></div>
+                            <div class="field"><label>Instagram URL</label><input type="url" id="si-instagram" placeholder="https://instagram.com/..."></div>
+                        </div>
+                    </div>
+                    <div class="dash-card">
+                        <h3>Footer Text</h3>
+                        <div class="two-col">
+                            <div class="field"><label>Your Name</label><input type="text" id="si-footerName" placeholder="Gladstone Deklu, PhD"></div>
+                            <div class="field"><label>Tagline</label><input type="text" id="si-footerTagline" placeholder="Management Consulting | Applied Research"></div>
+                        </div>
+                    </div>
+                    <button class="btn-primary" id="save-siteinfo-btn">Save All Changes</button>
+                    <span class="success-msg" id="si-success">&#10003; Saved! Refresh any page to see your changes.</span>
+                </div>
+
+                <!-- SECURITY TAB -->
+                <div class="tab-panel" id="panel-security">
+                    <div class="dash-card" style="max-width:420px;">
+                        <h3>Change Password</h3>
+                        <p style="font-size:0.85rem;color:#aaa;margin:-12px 0 20px;">Pick a strong password only you know.</p>
+                        <div class="field"><label>Current Password</label><input type="password" id="sec-current" placeholder="Current password"></div>
+                        <div class="field"><label>New Password</label><input type="password" id="sec-new" placeholder="New password (min 6 characters)"></div>
+                        <div class="field"><label>Confirm New Password</label><input type="password" id="sec-confirm" placeholder="Repeat new password"></div>
+                        <button class="btn-primary" id="change-password-btn">Update Password</button>
+                        <p id="sec-msg" style="font-size:0.88rem;margin-top:12px;display:none;"></p>
+                    </div>
+                </div>
+
+            </div><!-- end dashboard -->
+        </div><!-- end admin-page -->
+    </div><!-- end main-wrapper -->
+
+    <footer class="site-footer">
+        <div class="social-links">
+            <a href="#" target="_blank" rel="noopener noreferrer"><img src="linkedin.png" alt="LinkedIn"></a>
+            <a href="#" target="_blank" rel="noopener noreferrer"><img src="facebook.png" alt="Facebook"></a>
+            <a href="#" target="_blank" rel="noopener noreferrer"><img src="twitter.png" alt="Twitter"></a>
+            <a href="#" target="_blank" rel="noopener noreferrer"><img src="instagram.png" alt="Instagram"></a>
+            <a href="About.html">About Me</a>
+            <a href="resume.html">Resume</a>
+        </div>
+        <div class="footer-bottom">
+            <p>Gladstone Deklu, PhD</p>
+            <p>Management Consulting | Applied Research</p>
+            <p>&#169; 2025. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <div id="subscribe-modal" class="modal">
+        <div class="modal-content">
+            <span id="close-subscribe" class="close-btn">&times;</span>
+            <h2>Subscribe for Updates</h2>
+            <form id="subscribe-form">
+                <input type="email" id="subscribe-email" placeholder="Enter your email" required>
+                <button type="submit">Subscribe</button>
+            </form>
+            <p class="small-note">You will receive newsletters and blog updates.</p>
+        </div>
+    </div>
+
+    <script src="script.js" defer></script>
+</body>
+</html>
