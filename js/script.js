@@ -392,7 +392,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const BASELINE_POSTS = [{
             id: 'baseline-1',
             title: 'Transforming Secondary Education in Ghana - Rethinking SHS for Sustainable Impact',
-            date: '2/3/2025', readtime: '3 min read', image: 'blog.avif',
+            date: '2/3/2025', readtime: '3 min read', image: '../images/blog.avif',
             link: 'blog-post1.html', status: 'published', isOwner: true
         }];
 
@@ -412,7 +412,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         allPosts.forEach(post => {
             const href = sanitizeUrl(post.link || `blog-view.html?id=${encodeURIComponent(String(post.id))}`, 'blog-view.html');
-            const imgSrc = sanitizeImageUrl(post.image || 'blog.avif', 'blog.avif');
+            const imgSrc = sanitizeImageUrl(post.image || '../images/blog.avif', '../images/blog.avif');
             const article = document.createElement('article');
             article.className = 'blog-post';
             article.style.marginBottom = '24px';
@@ -479,7 +479,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const pageUrl = BASE_URL + '/blog-view.html?id=' + encodeURIComponent(String(post.id));
         const encodedUrl = encodeURIComponent(pageUrl);
         const encodedTitle = encodeURIComponent(String(post.title || ''));
-        const safeImageSrc = sanitizeImageUrl(post.image || 'blog.avif', BASE_URL + '/blog.avif');
+        const safeImageSrc = sanitizeImageUrl(post.image || '../images/blog.avif', '../images/blog.avif');
         setOGTags(post, pageUrl);
 
         container.innerHTML = `
