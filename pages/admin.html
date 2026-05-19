@@ -3,14 +3,9 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard</title>
+    <title>Dashboard | Gladstone Deklu</title>
     <link rel="stylesheet" href="../css/styles.css">
     <style>
-        /* ── Extra admin-only styles ── */
-
-        /* Hide dashboard contents before auth check completes */
-        #dashboard { display: none; }
-
         /* ── Editing badge ── */
         #editing-badge {
             display: none;
@@ -30,10 +25,10 @@
             font-weight: 700;
             letter-spacing: 0.08em;
             text-transform: uppercase;
-            color: #aaa;
+            color: #999;
             margin: 20px 0 8px;
             padding-bottom: 6px;
-            border-bottom: 1px solid #2a2a2a;
+            border-bottom: 1px solid #eee;
         }
 
         /* ── Post status badge ── */
@@ -45,166 +40,147 @@
             border-radius: 20px;
             margin-bottom: 4px;
         }
-        .badge-published {
-            background: #d4edda;
-            color: #155724;
-        }
-        .badge-draft {
-            background: #fff3cd;
-            color: #856404;
-        }
+        .badge-published { background: #d4edda; color: #155724; }
+        .badge-draft     { background: #fff3cd; color: #856404; }
+        .badge-unread    { background: #fce8e8; color: #7d1919; }
+        .badge-read      { background: #f0f0f0; color: #888; }
 
-        /* ── Post item actions row ── */
-        .post-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-        .post-item-info { flex: 1; min-width: 0; }
+        /* ── Post item ── */
+        .post-item         { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 0; border-bottom: 1px solid #f5f5f5; }
+        .post-item:last-child { border-bottom: none; }
+        .post-item-info    { flex: 1; min-width: 0; }
+        .post-item-title   { font-weight: 600; font-size: 0.93rem; color: #1a1a1a; margin: 4px 0 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .post-item-meta    { font-size: 0.78rem; color: #aaa; }
         .post-item-actions { display: flex; gap: 8px; align-items: center; flex-shrink: 0; }
 
-        /* ── Action buttons ── */
-        .btn-edit {
-            background: #1a3a5c;
-            color: #fff;
-            border: none;
-            border-radius: 6px;
-            padding: 5px 14px;
-            font-size: 0.82rem;
-            cursor: pointer;
-            font-family: inherit;
-            transition: background 0.2s;
-        }
-        .btn-edit:hover { background: #24527a; }
-
-        .btn-publish-draft {
-            background: #155724;
-            color: #fff;
-            border: none;
-            border-radius: 6px;
-            padding: 5px 14px;
-            font-size: 0.82rem;
-            cursor: pointer;
-            font-family: inherit;
-            transition: background 0.2s;
-        }
+        /* ── Buttons ── */
+        .btn-edit          { background: #1a3a5c; color: #fff; border: none; border-radius: 6px; padding: 5px 14px; font-size: 0.82rem; cursor: pointer; font-family: inherit; transition: background 0.2s; }
+        .btn-edit:hover    { background: #24527a; }
+        .btn-publish-draft { background: #155724; color: #fff; border: none; border-radius: 6px; padding: 5px 14px; font-size: 0.82rem; cursor: pointer; font-family: inherit; }
         .btn-publish-draft:hover { background: #1a6e30; }
 
-        /* ── Cancel edit button ── */
         #cancel-edit-btn {
-            display: none;
-            background: transparent;
-            border: 1px solid #555;
-            color: #ccc;
-            border-radius: 6px;
-            padding: 8px 18px;
-            font-size: 0.88rem;
-            cursor: pointer;
-            font-family: inherit;
-            margin-left: 10px;
-            transition: border-color 0.2s, color 0.2s;
+            display: none; background: transparent; border: 1px solid #bbb; color: #666;
+            border-radius: 6px; padding: 8px 18px; font-size: 0.88rem; cursor: pointer;
+            font-family: inherit; margin-left: 10px; transition: border-color 0.2s, color 0.2s;
         }
         #cancel-edit-btn:hover { border-color: #f68b1e; color: #f68b1e; }
 
-        /* ── Save draft button ── */
         #save-draft-btn {
-            background: #3a3a3a;
-            color: #f8f8f8;
-            border: 1px solid #555;
-            border-radius: 8px;
-            padding: 10px 22px;
-            font-size: 0.9rem;
-            cursor: pointer;
-            font-family: inherit;
-            margin-left: 8px;
-            transition: background 0.2s, border-color 0.2s;
+            background: #f4f4f4; color: #444; border: 1.5px solid #ddd; border-radius: 8px;
+            padding: 10px 22px; font-size: 0.9rem; cursor: pointer; font-family: inherit; margin-left: 8px;
         }
-        #save-draft-btn:hover { background: #4a4a4a; border-color: #888; }
+        #save-draft-btn:hover { background: #e8e8e8; }
 
-        /* ── Analytics panel ── */
-        .analytics-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
-            gap: 16px;
-            margin-bottom: 28px;
-        }
-        .analytics-card {
-            background: #1a1a1a;
-            border: 1px solid #2e2e2e;
-            border-radius: 10px;
-            padding: 20px 16px;
-            text-align: center;
-        }
-        .analytics-number {
-            font-size: 2.2rem;
-            font-weight: 800;
-            color: #D4AF37;
-            line-height: 1;
-            margin-bottom: 6px;
-        }
-        .analytics-label {
-            font-size: 0.78rem;
-            color: #aaa;
-            text-transform: uppercase;
-            letter-spacing: 0.06em;
-        }
-        .analytics-note {
-            background: #1a1a1a;
-            border-left: 3px solid #f68b1e;
-            color: #bbb;
-            font-size: 0.83rem;
-            padding: 12px 16px;
-            border-radius: 0 8px 8px 0;
-            margin-bottom: 28px;
-            line-height: 1.6;
-        }
-        .analytics-pages h4 {
-            font-size: 0.9rem;
-            color: #ccc;
-            margin-bottom: 14px;
-            text-transform: uppercase;
-            letter-spacing: 0.07em;
-        }
-        .analytics-row {
+        /* ── Date range picker (Analytics) ── */
+        .date-range-wrap {
             display: flex;
             align-items: center;
             gap: 10px;
-            margin-bottom: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 24px;
+            background: #f9f9f9;
+            border: 1px solid #eee;
+            border-radius: 10px;
+            padding: 14px 18px;
         }
-        .analytics-page {
-            font-size: 0.82rem;
-            color: #ccc;
-            min-width: 120px;
-            flex-shrink: 0;
+        .date-range-wrap label { font-size: 0.82rem; color: #888; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; }
+        .date-range-wrap input[type="date"] {
+            border: 1.5px solid #ddd; border-radius: 8px; padding: 7px 12px;
+            font-size: 0.9rem; font-family: inherit; color: #333; background: #fff;
+            cursor: pointer; transition: border-color 0.2s;
         }
-        .analytics-bar-wrap {
-            flex: 1;
-            height: 8px;
-            background: #2a2a2a;
-            border-radius: 4px;
-            overflow: hidden;
+        .date-range-wrap input[type="date"]:focus { outline: none; border-color: #002855; }
+        .date-range-wrap .range-sep { color: #bbb; font-size: 0.85rem; }
+        .btn-apply-range {
+            background: #002855; color: #fff; border: none; border-radius: 8px;
+            padding: 8px 20px; font-size: 0.88rem; cursor: pointer; font-family: inherit;
+            transition: background 0.2s;
         }
-        .analytics-bar {
-            display: block;
-            height: 100%;
-            background: linear-gradient(90deg, #D4AF37, #f68b1e);
-            border-radius: 4px;
-            transition: width 0.6s ease;
-        }
-        .analytics-count {
-            font-size: 0.82rem;
-            color: #D4AF37;
-            font-weight: 700;
-            min-width: 32px;
-            text-align: right;
-        }
+        .btn-apply-range:hover { background: #008080; }
 
-        /* ── Security password strength hint ── */
-        .pwd-hint {
-            font-size: 0.78rem;
-            color: #aaa;
-            margin-top: 6px;
-            line-height: 1.5;
+        /* ── Quick range presets ── */
+        .quick-ranges { display: flex; gap: 6px; flex-wrap: wrap; }
+        .quick-btn {
+            padding: 5px 14px; border-radius: 20px; border: 1.5px solid #ddd;
+            background: #fff; color: #666; font-size: 0.8rem; cursor: pointer;
+            font-family: inherit; transition: all 0.2s;
         }
+        .quick-btn:hover  { border-color: #008080; color: #008080; }
+        .quick-btn.active { background: #002855; color: #fff; border-color: #002855; }
 
-        /* Success messages */
+        /* ── Analytics cards ── */
+        .analytics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+            gap: 16px; margin-bottom: 28px;
+        }
+        .analytics-card {
+            background: #fff; border: 1px solid #eee; border-radius: 10px;
+            padding: 20px 16px; text-align: center;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+        }
+        .analytics-number { font-size: 2.2rem; font-weight: 800; color: #002855; line-height: 1; margin-bottom: 6px; }
+        .analytics-label  { font-size: 0.75rem; color: #aaa; text-transform: uppercase; letter-spacing: 0.06em; }
+        .analytics-card.unread-highlight .analytics-number { color: #c0392b; }
+
+        /* ── Chart wrap ── */
+        .analytics-chart-wrap {
+            background: #fff; border: 1px solid #eee; border-radius: 10px;
+            padding: 20px; margin-bottom: 20px; box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+        }
+        .analytics-chart-wrap h4 { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.07em; color: #aaa; margin-bottom: 14px; }
+        .analytics-chart-wrap canvas { width: 100% !important; display: block; }
+
+        /* ── Views by page ── */
+        .analytics-pages { background: #fff; border: 1px solid #eee; border-radius: 10px; padding: 20px; margin-bottom: 20px; }
+        .analytics-pages h4 { font-size: 0.8rem; color: #aaa; margin-bottom: 14px; text-transform: uppercase; letter-spacing: 0.07em; }
+        .analytics-row { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+        .analytics-page { font-size: 0.82rem; color: #555; min-width: 130px; flex-shrink: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 200px; }
+        .analytics-bar-wrap { flex: 1; height: 8px; background: #f0f0f0; border-radius: 4px; overflow: hidden; }
+        .analytics-bar { display: block; height: 100%; background: linear-gradient(90deg,#002855,#008080); border-radius: 4px; transition: width 0.6s ease; }
+        .analytics-count { font-size: 0.82rem; color: #D4AF37; font-weight: 700; min-width: 32px; text-align: right; }
+        .share-pill { display: inline-block; background: #f4f4f4; border-radius: 20px; padding: 4px 12px; font-size: 0.82rem; color: #555; margin: 2px 4px 2px 0; }
+
+        /* ── Subscribers table ── */
+        .subs-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+        .subs-table th { text-align: left; padding: 8px 10px; font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.07em; color: #aaa; border-bottom: 2px solid #f0f0f0; font-weight: 700; }
+        .subs-table td { padding: 10px; border-bottom: 1px solid #f5f5f5; color: #333; vertical-align: middle; }
+        .subs-table tr:last-child td { border-bottom: none; }
+        .subs-table tr:hover td { background: #fafafa; }
+
+        /* ── Messages ── */
+        .message-item {
+            border: 1px solid #eee; border-radius: 10px; padding: 16px 20px;
+            margin-bottom: 14px; background: #fff; transition: border-color 0.2s;
+        }
+        .message-item.unread { border-left: 4px solid #002855; background: #fafcff; }
+        .message-item.read   { border-left: 4px solid #eee; opacity: 0.85; }
+        .message-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap; }
+        .message-from   { font-weight: 700; color: #002855; font-size: 0.95rem; }
+        .message-email  { font-size: 0.82rem; color: #008080; }
+        .message-phone  { font-size: 0.82rem; color: #888; }
+        .message-subject { font-weight: 600; color: #333; margin: 8px 0 6px; font-size: 0.92rem; }
+        .message-body   { font-size: 0.88rem; color: #555; line-height: 1.7; white-space: pre-wrap; border-top: 1px solid #f0f0f0; padding-top: 10px; margin-top: 6px; }
+        .message-meta   { font-size: 0.78rem; color: #bbb; margin-top: 8px; }
+        .message-actions { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+        .btn-reply      { background: #002855; color: #fff; border: none; border-radius: 6px; padding: 6px 16px; font-size: 0.82rem; cursor: pointer; font-family: inherit; text-decoration: none; display: inline-block; }
+        .btn-reply:hover { background: #008080; }
+        .btn-mark-read  { background: #f4f4f4; color: #555; border: 1px solid #ddd; border-radius: 6px; padding: 6px 14px; font-size: 0.82rem; cursor: pointer; font-family: inherit; }
+        .btn-mark-read:hover { background: #e8e8e8; }
+        .unread-dot { display: inline-block; width: 8px; height: 8px; background: #002855; border-radius: 50%; margin-right: 6px; vertical-align: middle; }
+
+        /* ── Security hints ── */
+        .pwd-hint { font-size: 0.78rem; color: #aaa; margin-top: 6px; line-height: 1.5; }
         .success-msg { display: none; color: #2e7d32; font-size: 0.88rem; margin-left: 12px; }
+
+        /* ── Tab bar ── */
+        @media (max-width: 640px) {
+            .tab-bar { overflow-x: auto; flex-wrap: nowrap; }
+            .tab-btn { white-space: nowrap; padding: 11px 14px; font-size: 0.8rem; }
+            .analytics-grid { grid-template-columns: repeat(2, 1fr); }
+            .date-range-wrap { flex-direction: column; align-items: flex-start; }
+        }
     </style>
 </head>
 <body data-page="admin">
@@ -223,9 +199,7 @@
                 <li><a href="contact.html">Work with me</a></li>
             </ul>
         </div>
-        <button class="hamburger" aria-label="Toggle navigation">
-            <span></span><span></span><span></span>
-        </button>
+        <button class="hamburger" aria-label="Toggle navigation"><span></span><span></span><span></span></button>
         <nav class="mobile-nav">
             <a href="home.html">Home</a>
             <a href="blogs.html">Blogs</a>
@@ -236,49 +210,39 @@
 
     <div class="admin-page">
 
-        <!-- ══════════════════════════════════
-             LOGIN CARD
-             Only visible before signing in.
-             Hidden immediately by JS — no flash.
-        ═══════════════════════════════════ -->
+        <!-- ══ LOGIN CARD ══ -->
         <div class="login-card" id="login-card" style="visibility:hidden;">
             <p class="badge">ADMIN</p>
             <h2>Dashboard</h2>
             <p>Enter your password to continue</p>
             <input type="password" id="login-pwd" placeholder="Password" autocomplete="current-password">
             <button class="btn-primary" id="login-btn" style="width:100%;max-width:280px;">Sign In</button>
-            <p class="login-error" id="login-error" style="display:none;color:#c0392b;font-size:0.85rem;margin-top:10px;">Incorrect password. Please try again.</p>
+            <p class="login-error" id="login-error" style="display:none;">Incorrect password.</p>
         </div>
 
-        <!-- ══════════════════════════════════
-             DASHBOARD — shown after login
-        ═══════════════════════════════════ -->
+        <!-- ══ DASHBOARD ══ -->
         <div class="dashboard" id="dashboard">
 
             <div class="dash-topbar">
-                <div>
-                    <p class="badge">ADMIN</p>
-                    <h1>Dashboard</h1>
-                </div>
+                <div><p class="badge">ADMIN</p><h1>Dashboard</h1></div>
                 <button class="btn-outline" id="logout-btn">Sign Out</button>
             </div>
 
             <!-- Tab bar -->
             <div class="tab-bar">
-                <button class="tab-btn active" id="tab-btn-blogs">✍ Blogs</button>
-                <button class="tab-btn" id="tab-btn-analytics">📊 Analytics</button>
-                <button class="tab-btn" id="tab-btn-siteinfo">⚙ Site Info</button>
-                <button class="tab-btn" id="tab-btn-security">🔒 Security</button>
+                <button class="tab-btn active"  id="tab-btn-blogs">✍ Blogs</button>
+                <button class="tab-btn"          id="tab-btn-messages">✉ Messages <span id="unread-badge" style="display:none;background:#c0392b;color:#fff;border-radius:20px;padding:1px 7px;font-size:0.72rem;margin-left:4px;"></span></button>
+                <button class="tab-btn"          id="tab-btn-analytics">📊 Analytics</button>
+                <button class="tab-btn"          id="tab-btn-subscribers">👥 Subscribers</button>
+                <button class="tab-btn"          id="tab-btn-siteinfo">⚙ Site Info</button>
+                <button class="tab-btn"          id="tab-btn-security">🔒 Security</button>
             </div>
 
-            <!-- ── BLOGS TAB ── -->
+            <!-- ══ BLOGS TAB ══ -->
             <div class="tab-panel active" id="panel-blogs">
                 <div class="dash-card">
                     <h3 id="form-title">Write a New Post</h3>
-
-                    <!-- Editing indicator -->
                     <div id="editing-badge"></div>
-
                     <div class="field">
                         <label>Title *</label>
                         <input type="text" id="b-title" placeholder="Enter your blog title">
@@ -289,63 +253,90 @@
                             <input type="text" id="b-readtime" placeholder="e.g. 4 min read">
                         </div>
                         <div class="field">
-                            <label>Image filename</label>
+                            <label>Image filename or URL</label>
                             <input type="text" id="b-image" placeholder="blog.avif">
-                            <p class="hint">File must be in your website folder</p>
+                            <p class="hint">File in your images folder, or full https:// URL</p>
                         </div>
                     </div>
                     <div class="field">
                         <label>Content *</label>
-                        <textarea id="b-content" rows="10" placeholder="Write your post here...
+                        <textarea id="b-content" rows="12" placeholder="Write your post here…
 
 Blank line = new paragraph
 ## My Heading = section heading"></textarea>
                         <p class="hint">Blank line = new paragraph &nbsp;·&nbsp; ## at line start = heading</p>
                     </div>
-
-                    <!-- Action buttons -->
                     <div style="display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-top:6px;">
                         <button class="btn-primary" id="publish-btn">Publish</button>
                         <button id="save-draft-btn">Save as Draft</button>
                         <button id="cancel-edit-btn">Cancel Edit</button>
                     </div>
-
                     <span class="success-msg" id="b-success-publish">&#10003; Published!</span>
                     <span class="success-msg" id="b-success-draft">&#10003; Draft saved!</span>
                 </div>
-
-                <!-- Published posts list -->
                 <div class="dash-card">
                     <h3>All Posts</h3>
                     <div id="posts-list"></div>
                 </div>
-            </div><!-- /panel-blogs -->
+            </div>
 
-            <!-- ── ANALYTICS TAB ── -->
+            <!-- ══ MESSAGES TAB ══ -->
+            <div class="tab-panel" id="panel-messages">
+                <div class="dash-card">
+                    <h3>Messages</h3>
+                    <p style="font-size:0.84rem;color:#aaa;margin:-10px 0 20px;">
+                        All contact form submissions. Click Reply to respond directly via email.
+                    </p>
+                    <div id="messages-list"></div>
+                </div>
+            </div>
+
+            <!-- ══ ANALYTICS TAB ══ -->
             <div class="tab-panel" id="panel-analytics">
                 <div class="dash-card">
-                    <h3>Analytics Overview</h3>
+                    <h3>Analytics</h3>
                     <p style="font-size:0.84rem;color:#aaa;margin:-10px 0 20px;">
-                        Basic stats powered by local storage — upgrade to server analytics once the backend is live.
+                        Pick any date range to filter views, subscribers, shares and messages.
                     </p>
-                    <div id="analytics-content">
-                        <!-- Populated by JS -->
-                    </div>
-                </div>
-            </div><!-- /panel-analytics -->
 
-            <!-- ── SITE INFO TAB ── -->
+                    <!-- Date range picker -->
+                    <div class="date-range-wrap">
+                        <label>From</label>
+                        <input type="date" id="analytics-from">
+                        <span class="range-sep">→</span>
+                        <label>To</label>
+                        <input type="date" id="analytics-to">
+                        <button class="btn-apply-range" id="analytics-apply">Apply</button>
+                        <div class="quick-ranges">
+                            <button class="quick-btn" data-days="1">Today</button>
+                            <button class="quick-btn active" data-days="7">7 days</button>
+                            <button class="quick-btn" data-days="30">30 days</button>
+                            <button class="quick-btn" data-days="90">90 days</button>
+                            <button class="quick-btn" data-days="365">1 year</button>
+                        </div>
+                    </div>
+
+                    <div id="analytics-content"></div>
+                </div>
+            </div>
+
+            <!-- ══ SUBSCRIBERS TAB ══ -->
+            <div class="tab-panel" id="panel-subscribers">
+                <div class="dash-card">
+                    <h3>Subscribers</h3>
+                    <p style="font-size:0.84rem;color:#aaa;margin:-10px 0 20px;">
+                        Everyone who subscribed via the Subscribe modal. Confirmed = email verified.
+                    </p>
+                    <div id="subscribers-list"></div>
+                </div>
+            </div>
+
+            <!-- ══ SITE INFO TAB ══ -->
             <div class="tab-panel" id="panel-siteinfo">
                 <div class="dash-card">
                     <h3>Homepage Text</h3>
-                    <div class="field">
-                        <label>Main Heading</label>
-                        <input type="text" id="si-heroHeading" placeholder="Hello, I'm Gladstone">
-                    </div>
-                    <div class="field">
-                        <label>Subtitle</label>
-                        <input type="text" id="si-heroSubtitle" placeholder="I use research and data...">
-                    </div>
+                    <div class="field"><label>Main Heading</label><input type="text" id="si-heroHeading" placeholder="Hello, I'm Gladstone"></div>
+                    <div class="field"><label>Subtitle</label><input type="text" id="si-heroSubtitle" placeholder="I use research and data…"></div>
                     <div class="three-col">
                         <div class="field"><label>Expertise 1</label><input type="text" id="si-exp1" placeholder="Program Design and Evaluation"></div>
                         <div class="field"><label>Expertise 2</label><input type="text" id="si-exp2" placeholder="Strategic Planning"></div>
@@ -362,10 +353,10 @@ Blank line = new paragraph
                 <div class="dash-card">
                     <h3>Social Media Links</h3>
                     <div class="two-col">
-                        <div class="field"><label>LinkedIn URL</label><input type="url" id="si-linkedin" placeholder="https://linkedin.com/in/..."></div>
-                        <div class="field"><label>Facebook URL</label><input type="url" id="si-facebook" placeholder="https://facebook.com/..."></div>
-                        <div class="field"><label>Twitter / X URL</label><input type="url" id="si-twitter" placeholder="https://twitter.com/..."></div>
-                        <div class="field"><label>Instagram URL</label><input type="url" id="si-instagram" placeholder="https://instagram.com/..."></div>
+                        <div class="field"><label>LinkedIn URL</label><input type="url" id="si-linkedin" placeholder="https://linkedin.com/in/…"></div>
+                        <div class="field"><label>Facebook URL</label><input type="url" id="si-facebook" placeholder="https://facebook.com/…"></div>
+                        <div class="field"><label>Twitter / X URL</label><input type="url" id="si-twitter" placeholder="https://twitter.com/…"></div>
+                        <div class="field"><label>Instagram URL</label><input type="url" id="si-instagram" placeholder="https://instagram.com/…"></div>
                     </div>
                 </div>
                 <div class="dash-card">
@@ -377,23 +368,21 @@ Blank line = new paragraph
                 </div>
                 <button class="btn-primary" id="save-siteinfo-btn">Save All Changes</button>
                 <span class="success-msg" id="si-success">&#10003; Saved! Refresh any page to see changes.</span>
-            </div><!-- /panel-siteinfo -->
+            </div>
 
-            <!-- ── SECURITY TAB ── -->
+            <!-- ══ SECURITY TAB ══ -->
             <div class="tab-panel" id="panel-security">
                 <div class="dash-card" style="max-width:440px;">
                     <h3>Change Password</h3>
-                    <p style="font-size:0.85rem;color:#aaa;margin:-12px 0 20px;">
-                        Pick a strong password only you know.
-                    </p>
+                    <p style="font-size:0.85rem;color:#aaa;margin:-12px 0 20px;">Pick a strong password only you know.</p>
                     <div class="field">
                         <label>Current Password</label>
                         <input type="password" id="sec-current" placeholder="Current password" autocomplete="current-password">
                     </div>
                     <div class="field">
                         <label>New Password</label>
-                        <input type="password" id="sec-new" placeholder="New password (min 8 characters)" autocomplete="new-password">
-                        <p class="pwd-hint">Must be at least 8 characters and include one uppercase letter and one number.</p>
+                        <input type="password" id="sec-new" placeholder="New password (min 8 chars)" autocomplete="new-password">
+                        <p class="pwd-hint">Must be at least 8 characters, one uppercase letter, and one number.</p>
                     </div>
                     <div class="field">
                         <label>Confirm New Password</label>
@@ -402,18 +391,18 @@ Blank line = new paragraph
                     <button class="btn-primary" id="change-password-btn">Update Password</button>
                     <p id="sec-msg" style="font-size:0.88rem;margin-top:12px;display:none;"></p>
                 </div>
-
                 <div class="dash-card" style="max-width:440px;margin-top:20px;">
                     <h3>Security Notes</h3>
-                    <ul style="font-size:0.84rem;color:#aaa;line-height:1.9;padding-left:18px;">
-                        <li>Login is rate-limited: <strong style="color:#ccc;">5 failed attempts</strong> trigger a 15-minute lockout.</li>
-                        <li>Your session expires after <strong style="color:#ccc;">30 minutes</strong> of inactivity.</li>
-                        <li>Passwords are hashed with <strong style="color:#ccc;">SHA-256</strong> before storage.</li>
-                        <li>The admin URL is not linked from any public page.</li>
-                        <li style="color:#f68b1e;">⚠️ Once a real backend is live, move authentication entirely server-side. Client-side auth is a convenience layer only.</li>
+                    <ul style="font-size:0.84rem;color:#777;line-height:2;padding-left:18px;">
+                        <li>Login is rate-limited: <strong>5 failed attempts</strong> → 15-minute lockout (server-enforced).</li>
+                        <li>Admin sessions expire after <strong>30 minutes</strong> of inactivity.</li>
+                        <li>Passwords are hashed with <strong>bcrypt (12 rounds)</strong>.</li>
+                        <li>Analytics endpoints are protected by an <strong>internal API key</strong> — outsiders cannot write fake data.</li>
+                        <li>Node.js binds to <strong>127.0.0.1 only</strong> — not exposed to the internet directly.</li>
+                        <li style="color:#f68b1e;">⚠️ Serve over HTTPS in production so tokens are always encrypted in transit.</li>
                     </ul>
                 </div>
-            </div><!-- /panel-security -->
+            </div>
 
         </div><!-- /dashboard -->
     </div><!-- /admin-page -->
@@ -431,7 +420,7 @@ Blank line = new paragraph
     <div class="footer-bottom">
         <p>Gladstone Deklu, PhD</p>
         <p>Management Consulting | Applied Research</p>
-        <p>&#169; 2025. All rights reserved.</p>
+        <p>© 2025. All rights reserved.</p>
     </div>
 </footer>
 
